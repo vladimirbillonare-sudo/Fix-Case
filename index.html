@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FIX Tea Case Opener</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Russo+One&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['Russo One', 'sans-serif'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+            },
+            colors: {
+              // Electric Blue from the box
+              brand: '#00F0FF', 
+              brandDark: '#00a8b3',
+              brandGlow: 'rgba(0, 240, 255, 0.6)',
+              
+              // Backgrounds
+              surface: '#0a0a0a',
+              surfaceHighlight: '#151515',
+              
+              glass: 'rgba(0, 0, 0, 0.7)',
+              glassBorder: 'rgba(0, 240, 255, 0.2)',
+              
+              // Rarities (Tweaked for Neon Look)
+              common: '#9ca3af',
+              rare: '#00F0FF',
+              epic: '#bd00ff',
+              legendary: '#ffcc00',
+            },
+            animation: {
+              'spin-slow': 'spin 3s linear infinite',
+              'pulse-neon': 'pulseNeon 2s ease-in-out infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'flash': 'flash 0.5s ease-out forwards',
+            },
+            keyframes: {
+              pulseNeon: {
+                '0%, 100%': { boxShadow: '0 0 10px rgba(0, 240, 255, 0.3), inset 0 0 10px rgba(0, 240, 255, 0.1)' },
+                '50%': { boxShadow: '0 0 25px rgba(0, 240, 255, 0.6), inset 0 0 20px rgba(0, 240, 255, 0.3)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              flash: {
+                '0%': { opacity: '1' },
+                '100%': { opacity: '0' },
+              },
+              sparkle: {
+                '0%, 100%': { opacity: '0', transform: 'scale(0)' },
+                '50%': { opacity: '1', transform: 'scale(1.5)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <style>
+      body {
+        background-color: #020202;
+        color: #f8fafc;
+        min-height: 100vh;
+      }
+
+      /* Cyber Circuit Pattern Background */
+      .circuit-bg {
+        background-color: #050505;
+        background-image: 
+          radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
+          linear-gradient(0deg, transparent 24%, rgba(0, 240, 255, .03) 25%, rgba(0, 240, 255, .03) 26%, transparent 27%, transparent 74%, rgba(0, 240, 255, .03) 75%, rgba(0, 240, 255, .03) 76%, transparent 77%, transparent),
+          linear-gradient(90deg, transparent 24%, rgba(0, 240, 255, .03) 25%, rgba(0, 240, 255, .03) 26%, transparent 27%, transparent 74%, rgba(0, 240, 255, .03) 75%, rgba(0, 240, 255, .03) 76%, transparent 77%, transparent);
+        background-size: 50px 50px;
+      }
+      
+      /* Glassmorphism / Tech Panel */
+      .glass-panel {
+        background: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 240, 255, 0.15);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+      }
+
+      /* Case Card Styling - Like the Box */
+      .fix-box-card {
+        background: #0a0a0a;
+        border: 1px solid #333;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .fix-box-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(45deg, transparent 40%, rgba(0, 240, 255, 0.1) 50%, transparent 60%);
+        background-size: 200% 200%;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .fix-box-card:hover {
+        border-color: #00F0FF;
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+        transform: translateY(-5px);
+      }
+      
+      .fix-box-card:hover::before {
+        opacity: 1;
+      }
+
+      /* Primary Button (Electric Blue) */
+      .btn-fix {
+        background: transparent;
+        border: 2px solid #00F0FF;
+        color: #00F0FF;
+        text-transform: uppercase;
+        font-family: 'Russo One', sans-serif;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.2s;
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+      }
+      
+      .btn-fix:hover {
+        background: #00F0FF;
+        color: #000;
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+      }
+
+      .text-glow-blue {
+        text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #00F0FF;
+        border-radius: 0;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #fff;
+      }
+      
+      .spark {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: #00F0FF;
+        box-shadow: 0 0 5px #00F0FF;
+      }
+
+      /* Geometry for background */
+      .geo-shape {
+        position: absolute;
+        border: 1px solid rgba(0, 240, 255, 0.1);
+        z-index: 0;
+        pointer-events: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "recharts": "https://esm.sh/recharts@^3.6.0"
+  }
+}
+</script>
+</head>
+  <body class="antialiased overflow-x-hidden selection:bg-brand selection:text-black circuit-bg">
+    <div id="root" class="relative z-10 min-h-screen flex flex-col"></div>
+    <!-- Geometric Background Elements simulating the Star/Triangle from the box -->
+    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white/5 rotate-45 pointer-events-none z-0"></div>
+    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-brand/5 rotate-[22.5deg] pointer-events-none z-0"></div>
+  </body>
+</html>
